@@ -10,7 +10,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, ImportIcon } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { registrationSchema } from "@/schema/register.schema";
-import { defaults } from "@/components/constants";
+import { defaults, fields } from "@/components/constants";
 
 export const RegisterForm = () => {
   const form = useForm<RegisterValues>({
@@ -36,12 +36,16 @@ export const RegisterForm = () => {
     setStep(previousStep);
   };
 
-  const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-
+    if (isSubmitting || step === 3) return;
     if (step === 2) return form.handleSubmit(submit)(event);
 
+    const valid = await form.trigger(fields[step], { shouldFocus: true });
+    if (!valid) return;
+
     const nextStep = step === 0 ? 1 : 2;
+    // saveDraft(nextStep, form.getValues());
     setStep(nextStep);
   };
 

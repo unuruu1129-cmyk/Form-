@@ -1,13 +1,19 @@
-import React from "react";
-import { Field, FieldError, FieldLabel } from "../../ui/field";
-import { Input } from "../../ui/input";
+"use client";
 
-export const ProfileImageInput = ({ control, name }: RegistrationFieldProps) => {
+import { ImageUpload } from "./ImageUpload";
+import { useController } from "react-hook-form";
+import { Field, FieldLabel, FieldError } from "@/components/ui/field";
+
+export const ProfileImageInput = ({ name, control }: RegistrationFieldProps<"profileImage">) => {
+  const { field, fieldState, formState } = useController({ name, control });
+
   return (
-    <Field>
-      <FieldLabel htmlFor="username">Username</FieldLabel>
-      <input type="file" name="" id="" />
-      <FieldError>Choose another username.</FieldError>
+    <Field className={fieldState.invalid ? "gap-2 text-[#ff92a7]" : "gap-2"}>
+      <FieldLabel htmlFor={field.name}>Profile photo</FieldLabel>
+
+      <ImageUpload id={field.name} value={field.value} disabled={formState.isSubmitting} onChange={field.onChange} onBlur={field.onBlur} />
+
+      <FieldError id={`${field.name}-error`}>{fieldState.error?.message}</FieldError>
     </Field>
   );
 };

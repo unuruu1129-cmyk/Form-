@@ -7,6 +7,12 @@ export const STEPS = [
   { label: "Profile", Icon: Camera },
 ] as const;
 
+export const fields: Record<FormStep, FieldPath<RegisterValues>[]> = {
+  0: ["firstName", "lastName", "email"],
+  1: ["password", "confirmPassword"],
+  2: ["phoneNumber", "dateOfBirth", "profileImage"],
+};
+
 export const copy = {
   0: {
     title: "Let’s start with you.",
