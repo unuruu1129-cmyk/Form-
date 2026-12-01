@@ -49,8 +49,8 @@ export const RegisterForm = () => {
     <Card className="relative gap-0 rounded-[20px] border-[#ddc2ff5c] bg-transparent py-0">
       <CardContent className="p-4 sm:p-6">
         <Stepper step={step + 1} />
-        <form className="flex flex-col" onSubmit={handleSubmit}>
-          <RegisterStep step={step} form={form} />
+        <form className="flex flex-col mt-9" onSubmit={handleSubmit}>
+          <RegisterStep step={step} form={form} disabled={isSubmitting} />
           {step === 3 ? (
             <Button type="button" onClick={startOver} className="h-11 w-full bg-[#BE94FD] text-[#261432] ">
               Start over <ArrowRight size={16} />
