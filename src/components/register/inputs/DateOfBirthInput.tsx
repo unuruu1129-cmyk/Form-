@@ -1,4 +1,3 @@
-"use client";
 
 import { useState } from "react";
 import { format, parseISO, startOfToday, subYears } from "date-fns";

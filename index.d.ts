@@ -13,7 +13,7 @@ declare global {
 
   type StepComponentProps = { form: UseFormReturn<RegisterValues> };
 
-  type RegistrationFieldProps = { control: Control<RegisterValues>; name: T };
+  // type RegistrationFieldProps = { control: Control<RegisterValues>; name: T };
 
   type ApiError = { error: string };
 
