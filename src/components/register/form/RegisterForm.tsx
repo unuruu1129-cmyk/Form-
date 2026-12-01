@@ -29,6 +29,8 @@ export const RegisterForm = () => {
     setStep(0);
   };
 
+  const { isSubmitting } = form.formState;
+
   const handleBack = () => {
     const previousStep = step === 2 ? 1 : 0;
     setStep(previousStep);
@@ -44,7 +46,7 @@ export const RegisterForm = () => {
   };
 
   return (
-    <Card className="relative w-113 gap-0 rounded-[20px] border-[#ddc2ff5c] bg-transparent py-0">
+    <Card className="relative gap-0 rounded-[20px] border-[#ddc2ff5c] bg-transparent py-0">
       <CardContent className="p-4 sm:p-6">
         <Stepper step={step + 1} />
         <form className="flex flex-col" onSubmit={handleSubmit}>
@@ -54,7 +56,7 @@ export const RegisterForm = () => {
               Start over <ArrowRight size={16} />
             </Button>
           ) : (
-            <RegisterActions step={step} onBack={handleBack} />
+            <RegisterActions step={step} isSubmitting={isSubmitting} onBack={handleBack} />
           )}
         </form>
       </CardContent>
