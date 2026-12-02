@@ -28,3 +28,12 @@ export const registrationSchema = fieldValues.refine(verifyPassword, {
   path: ["confirmPassword"],
   message: "Passwords do not match.",
 });
+
+export type RegistrationPayload = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phoneNumber: string;
+  dateOfBirth: string;
+  profileImage: string;
+};

@@ -42,13 +42,13 @@ const Home = () => {
         </section>
 
         <div className="flex min-w-0 flex-col justify-center">
-          <GlassSurface width="100%" height="auto" contentClassName="h-auto flex-col items-stretch p-0">
+          <GlassSurface width="100%" height="auto" contentClassName="h-auto! flex-col items-stretch! p-0!">
             <RegisterForm />
           </GlassSurface>
         </div>
       </main>
 
-      {/* <LaserFooter year={new Date().getFullYear()} /> */}
+      <LaserFooter year={new Date().getFullYear()} />
     </div>
   );
 };

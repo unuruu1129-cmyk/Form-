@@ -8,6 +8,7 @@ import { RegisterActions } from "./RegisterActions";
 import { RegisterStep } from "../steps/RegisterStep";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, ImportIcon } from "lucide-react";
+import { uploadProfileImage, saveProfile } from "@/lib/registrations";
 import { Card, CardContent } from "@/components/ui/card";
 import { defaults, fields } from "@/components/constants";
 import { registrationSchema } from "@/schema/register.schema";
@@ -22,7 +23,15 @@ export const RegisterForm = () => {
 
   const [step, setStep] = useState<FormStep | 3>(0);
 
-  const submit = (values: RegisterValues) => {
+  const submit = async (values: RegisterValues) => {
+    const uploadedImage = values.profileImage;
+    const imagePathname = await uploadProfileImage(uploadedImage);
+
+    const { firstName, lastName, email, phoneNumber, dateOfBirth } = values;
+    await saveProfile({ firstName, lastName, email, phoneNumber, dateOfBirth, profileImage: imagePathname });
+
+    clearDraft();
+    form.reset(defaults);
     setStep(3);
   };
 
@@ -59,7 +68,7 @@ export const RegisterForm = () => {
   };
 
   return (
-    <Card className="relative gap-0 rounded-[20px] border-[#ddc2ff5c] bg-transparent py-0">
+    <Card className="relative w-full gap-0 rounded-[20px] border-[#ddc2ff5c] bg-transparent py-0">
       <CardContent className="p-4 sm:p-6">
         <Stepper step={step + 1} />
         <form className="flex flex-col mt-9" onSubmit={handleSubmit}>

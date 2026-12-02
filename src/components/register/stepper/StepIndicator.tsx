@@ -11,7 +11,7 @@ type StepIndicatorProps = {
 
 export const StepIndicator = ({ Icon, label, number, step }: StepIndicatorProps) => {
   return (
-    <div className="flex flex-col first:items-start last:items-end text-[#FAF5FF]">
+    <div className="flex flex-col gap-2.5 first:items-start last:items-end text-[#FAF5FF]">
       <span className={cn("size-8 rounded-full flex justify-center items-center ", step >= number ? "bg-[#BE94FD] border border-[#007A55] text-[#261432]" : "bg-black border")}>
         {step > number ? <Check className="size-3" strokeWidth={3} /> : number}
       </span>
