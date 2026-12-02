@@ -59,8 +59,8 @@ export const RegisterForm = () => {
     if (isSubmitting || step === 3) return;
     if (step === 2) return form.handleSubmit(submit)(event);
 
-    // const valid = await form.trigger(fields[step], { shouldFocus: true });
-    // if (!valid) return;
+    const valid = await form.trigger(fields[step], { shouldFocus: true });
+    if (!valid) return;
 
     const nextStep = step === 0 ? 1 : 2;
     saveDraft(nextStep, form.getValues());
