@@ -1,16 +1,17 @@
 "use client";
 
-import { useState } from "react";
 import { Button } from "../../ui/button";
 import { useForm } from "react-hook-form";
+import { useState, useEffect } from "react";
 import { Stepper } from "../stepper/Stepper";
 import { RegisterActions } from "./RegisterActions";
 import { RegisterStep } from "../steps/RegisterStep";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, ImportIcon } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import { registrationSchema } from "@/schema/register.schema";
 import { defaults, fields } from "@/components/constants";
+import { registrationSchema } from "@/schema/register.schema";
+import { clearDraft, loadDraft, saveDraft } from "@/lib/registration-progress";
 
 export const RegisterForm = () => {
   const form = useForm<RegisterValues>({
@@ -29,6 +30,14 @@ export const RegisterForm = () => {
     setStep(0);
   };
 
+  useEffect(() => {
+    const draft = loadDraft();
+    if (draft) {
+      form.reset({ ...defaults, ...draft.values });
+      setStep(draft.step);
+    }
+  }, []);
+
   const { isSubmitting } = form.formState;
 
   const handleBack = () => {
@@ -41,11 +50,11 @@ export const RegisterForm = () => {
     if (isSubmitting || step === 3) return;
     if (step === 2) return form.handleSubmit(submit)(event);
 
-    const valid = await form.trigger(fields[step], { shouldFocus: true });
-    if (!valid) return;
+    // const valid = await form.trigger(fields[step], { shouldFocus: true });
+    // if (!valid) return;
 
     const nextStep = step === 0 ? 1 : 2;
-    // saveDraft(nextStep, form.getValues());
+    saveDraft(nextStep, form.getValues());
     setStep(nextStep);
   };
 
